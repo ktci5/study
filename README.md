@@ -3,18 +3,17 @@
 > **클라우드 & 엔터프라이즈 환경을 위한 리눅스 CLI 실무 가이드 및 디스코드 / 드라이브 연동 허브**
 
 [![GitHub Pages](https://img.shields.io/badge/Live_Web_Hub-krndaun.github.io%2Fktci5-blue?style=for-the-badge&logo=github)](https://krndaun.github.io/ktci5/)
-[![Google Drive](https://img.shields.io/badge/Study_Materials-Google_Drive-green?style=for-the-badge&logo=googledrive)](https://drive.google.com/drive/u/0/folders/1PTw0vZFG8aANdsBp7-Nf4cA7cUVNIlwT)
 
 ---
 
 ## 🌟 두 가지 형태로 제공되는 리눅스 CLI 학습 자료
 
-본 스터디 자료는 사용자의 목적과 환경에 맞춰 **웹(Web) 인터랙티브 허브**와 **구글 드라이브 문서(Docs/Word)** 두 가지 형태로 모두 제공됩니다.
+본 스터디 자료는 사용자의 목적과 환경에 맞춰 **웹(Web) 인터랙티브 허브**와 **문서 파일(Markdown/Word)** 두 가지 형태로 모두 제공됩니다.
 
 | 형태 | 바로가기 | 주요 특징 |
 | :--- | :--- | :--- |
 | **🌐 웹 인터랙티브 포털** | [https://krndaun.github.io/ktci5/](https://krndaun.github.io/ktci5/) | • 실시간 통합 검색 (`⌘K` / `Ctrl+K`)<br>• 분야별 / 난이도별(기초~심화 L5) 필터<br>• 원클릭 명령어 복사 & 토스트 알림<br>• 파이프라인 문법 분해기 & 레거시 치환 맵 |
-| **📄 구글 드라이브 문서** | [Google Drive 스터디 폴더](https://drive.google.com/drive/u/0/folders/1PTw0vZFG8aANdsBp7-Nf4cA7cUVNIlwT) | • 구글 닥스(Google Docs) 호환 마크다운 및 Word(`.docx`) 문서<br>• 직군별(백엔드/DevOps/SRE/보안) 실무 시나리오 수록 |
+| **📄 문서 파일** | [스터디자료 폴더](./스터디자료/리눅스) | • 구글 닥스(Google Docs) 호환 마크다운 및 Word(`.docx`) 문서<br>• 직군별(백엔드/DevOps/SRE/보안) 실무 시나리오 수록 |
 
 ---
 
@@ -60,4 +59,3 @@ KT_CI5/
 
 ## 👥 스터디 및 프로젝트 바로가기
 - **GitHub Repository**: [https://github.com/krndaun/ktci5](https://github.com/krndaun/ktci5)
-- **Google Drive**: [https://drive.google.com/drive/u/0/folders/1PTw0vZFG8aANdsBp7-Nf4cA7cUVNIlwT](https://drive.google.com/drive/u/0/folders/1PTw0vZFG8aANdsBp7-Nf4cA7cUVNIlwT)

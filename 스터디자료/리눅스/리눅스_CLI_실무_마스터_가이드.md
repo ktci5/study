@@ -2,8 +2,6 @@
 
 > **스터디 및 실무 참조용 종합 가이드 문서**  
 > * 웹 인터랙티브 허브: [GitHub Pages 웹사이트](https://krndaun.github.io/ktci5/)  
-> * 스터디 공유 드라이브: [Google Drive 폴더](https://drive.google.com/drive/u/0/folders/1PTw0vZFG8aANdsBp7-Nf4cA7cUVNIlwT)
-
 ---
 
 ## 📑 목차
