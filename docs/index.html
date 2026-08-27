@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux CLI Mastery Hub | 리눅스 실무 명령어 가이드</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Pretendard:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
+    code, pre, .font-mono { font-family: 'Fira Code', monospace; }
+    .badge-basic { background-color: #10b981; color: white; }
+    .badge-std { background-color: #3b82f6; color: white; }
+    .badge-mid { background-color: #8b5cf6; color: white; }
+    .badge-adv { background-color: #f59e0b; color: white; }
+    .badge-deep { background-color: #ef4444; color: white; }
+    .tab-active { border-bottom: 2px solid #3b82f6; color: #3b82f6; font-weight: 700; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-950/80 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-500/30">
+          🐧
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+            Linux CLI Mastery Hub
+            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">실무 연계형</span>
+          </h1>
+          <p class="text-xs text-slate-400">기초 조작부터 커널/eBPF 트러블슈팅까지 단계별 명령어 내비게이터</p>
+        </div>
+      </div>
+
+      <!-- Quick Search -->
+      <div class="relative w-full md:w-96">
+        <input type="text" id="searchInput" placeholder="명령어, 키워드 검색 (예: awk, 500 에러, 포트, CPU)..." 
+               class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+        <span class="absolute right-3 top-2.5 text-xs text-slate-500">⌘K / Ctrl+K</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Hero / Architecture Overview Card -->
+    <div class="mb-8 p-6 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 border border-slate-800 shadow-xl">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Unix Philosophy & CLI Evolution</span>
+          <h2 class="text-2xl font-extrabold text-white mt-1">"명령어를 암기하지 말고, 파이프라인의 흐름을 설계하라"</h2>
+          <p class="text-sm text-slate-300 mt-2 max-w-3xl leading-relaxed">
+            리눅스 CLI는 단순한 키보드 입력이 아닙니다. <strong class="text-blue-400">데이터 스트림(I/O)</strong>을 생성하고, <strong class="text-purple-400">필터링/정제</strong>한 뒤, <strong class="text-emerald-400">자동화 액션</strong>으로 연결하는 시스템 엔지니어링의 핵심 언어입니다.
+          </p>
+        </div>
+        <!-- Roadmap Level Indicator -->
+        <div class="grid grid-cols-5 gap-2 w-full lg:w-auto text-center text-xs">
+          <div class="p-2.5 rounded-lg bg-emerald-950/60 border border-emerald-500/30">
+            <div class="font-bold text-emerald-400">기초 L1</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">단일 조작</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-500/30">
+            <div class="font-bold text-blue-400">기본 L2</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">옵션/리다이렉트</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-purple-950/60 border border-purple-500/30">
+            <div class="font-bold text-purple-400">중급 L3</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">데이터 파이프라인</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-amber-950/60 border border-amber-500/30">
+            <div class="font-bold text-amber-400">고급 L4</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">SRE/진단</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-rose-950/60 border border-rose-500/30">
+            <div class="font-bold text-rose-400">심화 L5</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">커널/eBPF</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="mb-6 space-y-4">
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-3" id="categoryTabs">
+        <button class="cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white" data-cat="all">전체 보기</button>
+        <button class="cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700" data-cat="file">📁 파일 & 디렉토리</button>
+        <button class="cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700" data-cat="text">📜 텍스트 & 로그 스트림</button>
+        <button class="cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700" data-cat="process">⚙️ 프로세스 & 리소스</button>
+        <button class="cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700" data-cat="net">🌐 네트워크 & 소켓</button>
+        <button class="cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700" data-cat="disk">💾 스토리지 & I/O</button>
+        <button class="cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700" data-cat="sec">🔒 권한 & 보안</button>
+        <button class="cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700" data-cat="sre">🔥 심화 진단 / eBPF</button>
+        <button class="cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-indigo-900/60 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-800/60" data-cat="scenario">💼 실무 시나리오 파이프라인</button>
+      </div>
+
+      <!-- Level & Attribute Filter -->
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 font-semibold">난이도 필터:</span>
+          <button class="lvl-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 active-lvl" data-lvl="all">전체</button>
+          <button class="lvl-btn px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800" data-lvl="L1">기초</button>
+          <button class="lvl-btn px-2.5 py-1 rounded bg-blue-950 text-blue-300 border border-blue-800" data-lvl="L2">기본</button>
+          <button class="lvl-btn px-2.5 py-1 rounded bg-purple-950 text-purple-300 border border-purple-800" data-lvl="L3">중급</button>
+          <button class="lvl-btn px-2.5 py-1 rounded bg-amber-950 text-amber-300 border border-amber-800" data-lvl="L4">고급</button>
+          <button class="lvl-btn px-2.5 py-1 rounded bg-rose-950 text-rose-300 border border-rose-800" data-lvl="L5">심화</button>
+        </div>
+        <div class="text-slate-400" id="itemCount">총 30개 항목 표시 중</div>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Dynamic Content Rendered via JS -->
+    </div>
+
+    <!-- Modern vs Legacy Comparative Section -->
+    <section class="mt-14 pt-8 border-t border-slate-800">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="text-2xl">⚡</span>
+        <div>
+          <h3 class="text-lg font-bold text-white">현대적 CLI 치환 맵 (Legacy ➡️ Modern)</h3>
+          <p class="text-xs text-slate-400">구식 리눅스 도구를 현대 고성능 명령어로 전환하여 운영 효율을 높이세요.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="text-xs text-rose-400 line-through">ifconfig</div>
+          <div class="text-sm font-bold text-emerald-400 font-mono mt-1">ip addr / ip link</div>
+          <p class="text-xs text-slate-400 mt-2">net-tools 노후화로 인한 iproute2 표준 전환. 가상 인터페이스 및 터널링 완벽 지원.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="text-xs text-rose-400 line-through">netstat -tlpn</div>
+          <div class="text-sm font-bold text-emerald-400 font-mono mt-1">ss -tlpn</div>
+          <p class="text-xs text-slate-400 mt-2">수만 개의 TCP 연결 상태를 커널 소켓 다이어그램에서 직접 조회하여 100배 빠른 속도.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="text-xs text-rose-400 line-through">tail -f /var/log/syslog</div>
+          <div class="text-sm font-bold text-emerald-400 font-mono mt-1">journalctl -u {svc} -f</div>
+          <p class="text-xs text-slate-400 mt-2">systemd 통합 바이너리 저널. 부팅 시점별, 유닛별, 심각도별 즉시 인덱싱 필터링.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+          <div class="text-xs text-rose-400 line-through">service {svc} start</div>
+          <div class="text-sm font-bold text-emerald-400 font-mono mt-1">systemctl start {svc}</div>
+          <p class="text-xs text-slate-400 mt-2">SysV Init 스크립트 대신 cgroups 기반 프로세스 트리 추적 및 표준 의존성 관리.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Syntax Anatomy Modal / Interactive Explainer Box -->
+    <section class="mt-12 p-6 rounded-2xl bg-slate-950 border border-slate-800">
+      <h3 class="text-md font-bold text-white flex items-center gap-2 mb-4">
+        <span>🔍</span> 파이프라인 문법 분해기 (Syntax Anatomy)
+      </h3>
+      <div class="bg-slate-900 p-4 rounded-xl font-mono text-sm border border-slate-800 overflow-x-auto text-slate-200">
+        <span class="text-blue-400 font-bold">awk</span> <span class="text-yellow-400">'$9 == "500" {print $7}'</span> access.log <span class="text-slate-500">|</span> <span class="text-purple-400 font-bold">sort</span> <span class="text-slate-500">|</span> <span class="text-emerald-400 font-bold">uniq -c</span> <span class="text-slate-500">|</span> <span class="text-purple-400 font-bold">sort -nr</span> <span class="text-slate-500">|</span> <span class="text-rose-400 font-bold">head -n 5</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 mt-4 text-xs">
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="font-bold text-blue-400">1. awk '$9 == "500"'</div>
+          <div class="text-slate-400 mt-1">9번째 컬럼(HTTP 상태코드)이 500인 행의 7번째 컬럼(URL 경로)만 추출</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="font-bold text-purple-400">2. sort</div>
+          <div class="text-slate-400 mt-1">동일한 URL끼리 인접하도록 사전순 1차 정렬 (uniq 필수 전제조건)</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="font-bold text-emerald-400">3. uniq -c</div>
+          <div class="text-slate-400 mt-1">연속된 중복 라인을 하나로 합치고 발생 빈도 카운트를 앞에 부착</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="font-bold text-purple-400">4. sort -nr</div>
+          <div class="text-slate-400 mt-1">앞의 발생 빈도 숫자(-n)를 기준으로 내림차순(-r: 큰 숫자 순) 재정렬</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
+          <div class="font-bold text-rose-400">5. head -n 5</div>
+          <div class="text-slate-400 mt-1">가장 장애를 많이 유발한 최상위 Top 5 문제 엔드포인트만 최종 출력</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-blue-600 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2">
+    <span>✓</span> <span id="toastMsg">클립보드에 복사되었습니다!</span>
+  </div>
+
+  <script>
+    const data = [
+      // 1. FILE
+      {
+        cat: 'file', lvl: 'L1', lvlName: '기초 L1',
+        name: 'cd / pwd / ls',
+        cmd: 'pwd && ls -la',
+        desc: '현재 절대 경로를 확인하고 숨김 파일(.env, .git)을 포함한 상세 목록을 조회합니다.',
+        scenario: '서버 접속 직후 현재 위치 확인 및 배포 디렉토리 파일 상태 점검',
+        tags: ['파일', '기초', '경로']
+      },
+      {
+        cat: 'file', lvl: 'L2', lvlName: '기본 L2',
+        name: 'mkdir -p / ln -s',
+        cmd: 'mkdir -p /app/releases/v1.0.0 && ln -sfn /app/releases/v1.0.0 /app/current',
+        desc: '중간 경로를 안전하게 일괄 생성하고 무중단 배포를 위한 심볼릭 링크를 원자적으로 교체합니다.',
+        scenario: 'CI/CD 배포 스크립트에서 버전별 릴리즈 디렉토리 교체',
+        tags: ['배포', '심링크', '디렉토리']
+      },
+      {
+        cat: 'file', lvl: 'L3', lvlName: '중급 L3',
+        name: 'find -mtime + exec',
+        cmd: 'find /var/log/app -type f -name "*.log" -mtime +30 -exec gzip {} \\;',
+        desc: '30일 이상 수정되지 않은 로그 파일만 골라내어 일괄 gzip 압축합니다.',
+        scenario: '디스크 용량 확보를 위한 정기 로그 로테이션 및 아카이빙 배치 작업',
+        tags: ['find', '자동화', '로그압축']
+      },
+      {
+        cat: 'file', lvl: 'L4', lvlName: '고급 L4',
+        name: 'find + xargs 병렬 처리',
+        cmd: 'find /tmp/cache -type f -print0 | xargs -0 -P 4 -n 100 rm -f',
+        desc: '수십만 개의 임시 파일을 공백 문자 깨짐 없이 4개 CPU 코어로 병렬 초고속 삭제합니다.',
+        scenario: 'Argument list too long 에러 해결 및 대규모 캐시 디렉토리 즉시 정리',
+        tags: ['xargs', '병렬', '성능']
+      },
+      {
+        cat: 'file', lvl: 'L5', lvlName: '심화 L5',
+        name: 'rsync 증분 동기화',
+        cmd: 'rsync -avzP --delete -e "ssh -p 2222" /src/ user@remote:/dst/',
+        desc: 'SSH 터널을 통해 변경된 차분 데이터만 압축 전송하며 이어받기 및 동일성 동기화를 보장합니다.',
+        scenario: '서버 간 무중단 마이그레이션, 대용량 정적 자산 동기화',
+        tags: ['rsync', '마이그레이션', '네트워크동기화']
+      },
+
+      // 2. TEXT
+      {
+        cat: 'text', lvl: 'L1', lvlName: '기초 L1',
+        name: 'cat / head / tail',
+        cmd: 'head -n 20 /etc/nginx/nginx.conf',
+        desc: '설정 파일의 최상단 20줄을 빠르게 검토합니다.',
+        scenario: '설정 파일 구문 및 헤더 정보 단순 확인',
+        tags: ['텍스트', '조회']
+      },
+      {
+        cat: 'text', lvl: 'L2', lvlName: '기본 L2',
+        name: 'tail -f & grep',
+        cmd: 'tail -f /var/log/app.log | grep --line-buffered -i "exception"',
+        desc: '실시간으로 쌓이는 로그 스트림에서 대소문자 구분 없이 Exception 키워드를 즉시 포착합니다.',
+        scenario: '신규 기능 배포 직후 실시간 에러 발생 모니터링',
+        tags: ['실시간로그', 'grep', '모니터링']
+      },
+      {
+        cat: 'text', lvl: 'L3', lvlName: '중급 L3',
+        name: 'sed 일괄 치환',
+        cmd: "sed -i.bak 's/api.legacy.com/api.v2.com/g' /app/config/*.env",
+        desc: '여러 설정 파일 내 도메인을 원본 백업(.bak)과 함께 비대화식으로 일괄 변경합니다.',
+        scenario: '서버 환경 전환(Dev → Stage → Prod) 시 설정 파일 주입 자동화',
+        tags: ['sed', '치환', '자동화']
+      },
+      {
+        cat: 'text', lvl: 'L4', lvlName: '고급 L4',
+        name: 'awk 컬럼 필터 & 집계',
+        cmd: "awk '$9 >= 500 {print $1, $7, $9}' access.log | sort | uniq -c | sort -nr | head -10",
+        desc: '500번대 서버 에러를 유발한 클라이언트 IP와 요청 URL 상위 10개를 집계합니다.',
+        scenario: '장애 발생 시 병목 엔드포인트 및 공격자 IP 역추적',
+        tags: ['awk', '로그분석', '통계']
+      },
+      {
+        cat: 'text', lvl: 'L5', lvlName: '심화 L5',
+        name: 'jq 구조화 JSON 파싱',
+        cmd: "tail -n 5000 log.json | jq -r 'select(.level==\"ERROR\") | [.timestamp, .userId, .errorMsg] | @tsv'",
+        desc: 'JSON 구조화 로그에서 ERROR 레벨만 추출하여 TSV(Tab-Separated) 형태로 재가공합니다.',
+        scenario: '클라우드 네이티브 JSON 로그 파이프라인에서 즉시 장애 데이터 추출',
+        tags: ['jq', 'JSON', '구조화데이터']
+      },
+
+      // 3. PROCESS
+      {
+        cat: 'process', lvl: 'L1', lvlName: '기초 L1',
+        name: 'ps / top',
+        cmd: 'top',
+        desc: '실시간 시스템 CPU/메모리 점유율과 프로세스 목록을 확인합니다.',
+        scenario: '서버 리소스 사용량 및 시스템 로드 에버리지(Load Average) 1차 점검',
+        tags: ['CPU', 'top', '프로세스']
+      },
+      {
+        cat: 'process', lvl: 'L2', lvlName: '기본 L2',
+        name: 'ps -ef & kill',
+        cmd: 'ps -ef | grep java | grep -v grep | awk \'{print $2}\' | xargs kill -15',
+        desc: '실행 중인 Java 프로세스의 PID를 찾아 우아하게(Graceful, SIGTERM 15) 종료합니다.',
+        scenario: '애플리케이션 재시작 및 좀비 프로세스 정리',
+        tags: ['kill', '시그널', '프로세스']
+      },
+      {
+        cat: 'process', lvl: 'L3', lvlName: '중급 L3',
+        name: 'ps 리소스 정렬',
+        cmd: 'ps -eo pid,ppid,user,%cpu,%mem,cmd --sort=-%cpu | head -n 11',
+        desc: 'CPU를 가장 많이 소비하는 최상위 10개 프로세스를 리소스 상세 정보와 함께 출력합니다.',
+        scenario: 'CPU 100% 급증 시 즉각적인 원인 프로세스 색출',
+        tags: ['CPU스파이크', '리소스추적']
+      },
+      {
+        cat: 'process', lvl: 'L4', lvlName: '고급 L4',
+        name: 'lsof 열린 파일 & 소켓',
+        cmd: 'lsof -p $(pgrep -f "node server.js") | grep -E "(LISTEN|ESTABLISHED)"',
+        desc: '특정 Node.js 애플리케이션이 열고 있는 파일 디스크립터 및 활성 소켓을 추적합니다.',
+        scenario: 'File Descriptor 누수(Too many open files) 및 소켓 누수 진단',
+        tags: ['lsof', 'FD', '소켓']
+      },
+      {
+        cat: 'process', lvl: 'L5', lvlName: '심화 L5',
+        name: 'strace 시스템 콜 추적',
+        cmd: 'strace -p 12345 -c -S time',
+        desc: '프로세스가 호출하는 커널 시스템 콜(read, epoll, futex 등)의 지연시간을 요약 프로파일링합니다.',
+        scenario: '애플리케이션이 멈추거나(Hang) 응답이 없을 때 블로킹 원인 규명',
+        tags: ['strace', '시스템콜', '디버깅']
+      },
+
+      // 4. NETWORK
+      {
+        cat: 'net', lvl: 'L1', lvlName: '기초 L1',
+        name: 'ping / ip addr',
+        cmd: 'ip addr show eth0',
+        desc: '네트워크 인터페이스 IP 주소 및 상태(UP/DOWN)를 확인합니다.',
+        scenario: '서버 IP 할당 및 네트워크 연결 기본 확인',
+        tags: ['IP', '기초네트워크']
+      },
+      {
+        cat: 'net', lvl: 'L2', lvlName: '기본 L2',
+        name: 'curl 상세 디버깅',
+        cmd: 'curl -ivk -w "DNS: %{time_namelookup}s | Connect: %{time_connect}s | TTFB: %{time_starttransfer}s | Total: %{time_total}s\\n" https://api.service.internal/health',
+        desc: 'HTTP 요청 시 DNS 조회, TCP 핸드셰이크, 첫 바이트 응답(TTFB)까지의 지연시간을 밀리초 단위로 분해 측정합니다.',
+        scenario: 'API 응답 지연 구간(네트워크 vs 앱 로직) 정밀 판별',
+        tags: ['curl', 'TTFB', 'API지연']
+      },
+      {
+        cat: 'net', lvl: 'L3', lvlName: '중급 L3',
+        name: 'nc (netcat) 포트 스캔',
+        cmd: 'nc -zvw 3 db-cluster.internal 3306',
+        desc: '원격 DB 서버의 3306 포트로 TCP 핸드셰이크를 3초 타임아웃으로 시도하여 방화벽 오픈을 점검합니다.',
+        scenario: '마이크로서비스 간 VPC 방화벽 및 Security Group 통신 개방 확인',
+        tags: ['nc', '방화벽', '포트점검']
+      },
+      {
+        cat: 'net', lvl: 'L4', lvlName: '고급 L4',
+        name: 'ss 소켓 상태 분석',
+        cmd: 'ss -tan | awk \'{print $1}\' | sort | uniq -c',
+        desc: '현재 시스템의 TCP 상태(TIME_WAIT, CLOSE_WAIT, ESTABLISHED) 분포를 고속 집계합니다.',
+        scenario: 'HTTP 커넥션 풀 고갈 및 TIME_WAIT 소켓 폭증 감지',
+        tags: ['ss', 'TIME_WAIT', '소켓분석']
+      },
+      {
+        cat: 'net', lvl: 'L5', lvlName: '심화 L5',
+        name: 'tcpdump 패킷 캡처',
+        cmd: 'tcpdump -i any -nn -s0 -A \'tcp port 80 and (((ip[2:2] - ((ip[0]&0xf)<<2)) - ((tcp[12:2]&0xf0)>>2)) != 0)\' -c 5',
+        desc: '80 포트의 HTTP 페이로드(본문) 패킷만 필터링하여 아스키 형태로 캡처합니다.',
+        scenario: 'L7 게이트웨이와 백엔드 간 헤더 유실 또는 비정상 패킷 실시간 분석',
+        tags: ['tcpdump', '패킷캡처', 'L7분석']
+      },
+
+      // 5. DISK
+      {
+        cat: 'disk', lvl: 'L1', lvlName: '기초 L1',
+        name: 'df -h',
+        cmd: 'df -h',
+        desc: '전체 파일시스템의 디스크 용량 사용률(%)을 GB 단위로 확인합니다.',
+        scenario: '디스크 여유 공간 긴급 확인',
+        tags: ['용량', 'df']
+      },
+      {
+        cat: 'disk', lvl: 'L2', lvlName: '기본 L2',
+        name: 'du 대용량 디렉토리 추적',
+        cmd: 'du -h --max-depth=1 /var | sort -hr | head -n 10',
+        desc: '/var 디렉토리 직계 하위 폴더들의 용량을 계산하여 가장 큰 폴더 Top 10을 출력합니다.',
+        scenario: '디스크 100% 찼을 때 어떤 폴더가 주범인지 역추적',
+        tags: ['du', '디스크100%', '용량확보']
+      },
+      {
+        cat: 'disk', lvl: 'L3', lvlName: '중급 L3',
+        name: 'df -i (Inode 점검)',
+        cmd: 'df -ih',
+        desc: '디스크 용량이 남아있어도 파일 개수 한도(Inode)가 100% 찼는지 점검합니다.',
+        scenario: '"No space left on device" 에러가 뜨는데 df 용량은 남아있을 때',
+        tags: ['Inode', '파일시스템']
+      },
+      {
+        cat: 'disk', lvl: 'L4', lvlName: '고급 L4',
+        name: 'iostat I/O 병목 측정',
+        cmd: 'iostat -xz 1 5',
+        desc: '1초 간격으로 디스크별 I/O 대기시간(await)과 포화도(%util)를 측정합니다.',
+        scenario: 'DB 쿼리 처리 지연이 디스크 I/O 병목인지 확인',
+        tags: ['iostat', 'I/O병목', '디스크성능']
+      },
+      {
+        cat: 'disk', lvl: 'L5', lvlName: '심화 L5',
+        name: '삭제된 미해제 FD 비우기',
+        cmd: 'lsof +L1 | grep deleted && truncate -s 0 /proc/{PID}/fd/{FD}',
+        desc: 'rm으로 지웠으나 프로세스가 쥐고 있어 디스크가 줄지 않는 유령 용량을 0바이트로 안전하게 비웁니다.',
+        scenario: '운영 프로세스 재시작 없이 즉시 디스크 용량 해제',
+        tags: ['lsof', 'deleted', '긴급복구']
+      },
+
+      // 6. SECURITY
+      {
+        cat: 'sec', lvl: 'L1', lvlName: '기초 L1',
+        name: 'chmod +x / sudo',
+        cmd: 'chmod +x deploy.sh && sudo ./deploy.sh',
+        desc: '스크립트에 실행 권한을 부여하고 관리자 권한으로 실행합니다.',
+        scenario: '새로 작성한 배포 스크립트 실행',
+        tags: ['권한', 'chmod']
+      },
+      {
+        cat: 'sec', lvl: 'L2', lvlName: '기본 L2',
+        name: 'chown / 표준 권한',
+        cmd: 'chown -R www-data:www-data /var/www/html && chmod 755 /var/www/html',
+        desc: '웹서버 데몬 계정에 소유권을 이전하고 안전한 표준 디렉토리 권한을 적용합니다.',
+        scenario: '웹서버 파일 업로드 권한 오류(403 Forbidden) 해결',
+        tags: ['chown', '보안', '소유권']
+      },
+      {
+        cat: 'sec', lvl: 'L3', lvlName: '중급 L3',
+        name: 'SSH 무차별 대입 공격 IP 색출',
+        cmd: 'grep "Failed password" /var/log/auth.log | awk \'{print $(NF-3)}\' | sort | uniq -c | sort -nr | head -10',
+        desc: '인증 실패 로그에서 비정상적인 SSH 로그인 시도 공격자 IP 상위 10개를 추출합니다.',
+        scenario: '보안 침해 시도 모니터링 및 방화벽 차단 IP 목록 확보',
+        tags: ['보안', 'auth.log', '공격자추적']
+      },
+      {
+        cat: 'sec', lvl: 'L4', lvlName: '고급 L4',
+        name: 'setfacl (세부 접근제어)',
+        cmd: 'setfacl -R -m u:deployer:rwx,d:u:deployer:rwx /var/www/shared',
+        desc: '기본 소유 그룹을 변경하지 않고 특정 배포자 계정에만 디렉토리 및 향후 생성될 파일에 전체 권한을 상속합니다.',
+        scenario: '멀티 유저/CI 환경에서 안전한 디렉토리 공유 권한 부여',
+        tags: ['ACL', 'setfacl', '권한상속']
+      },
+      {
+        cat: 'sec', lvl: 'L5', lvlName: '심화 L5',
+        name: 'chattr +i (불변 속성)',
+        cmd: 'chattr +i /etc/resolv.conf && lsattr /etc/resolv.conf',
+        desc: 'root 사용자라도 파일 내용을 변경하거나 삭제할 수 없도록 커널 레벨의 불변(Immutable) 락을 겁니다.',
+        scenario: 'DHCP나 악성 프로세스에 의한 DNS 설정 임의 변조 방지',
+        tags: ['chattr', '불변속성', '커널보안']
+      },
+
+      // 7. SRE / KERNEL
+      {
+        cat: 'sre', lvl: 'L4', lvlName: '고급 L4',
+        name: 'vmstat 시스템 부하 진단',
+        cmd: 'vmstat -w 1 10',
+        desc: 'CPU 런큐(r), 블로킹 프로세스(b), 메모리 스왑(si/so), 컨텍스트 스위칭(cs) 빈도를 초단위 모니터링합니다.',
+        scenario: 'CPU 사용률은 낮은데 서버 응답이 느릴 때 Context Switch 과다 여부 판별',
+        tags: ['vmstat', 'ContextSwitch', '부하진단']
+      },
+      {
+        cat: 'sre', lvl: 'L5', lvlName: '심화 L5',
+        name: 'bpftrace (eBPF 커널 추적)',
+        cmd: 'bpftrace -e \'kprobe:tcp_connect { printf("TCP Connect from PID %d (%s)\\n", pid, comm); }\'',
+        desc: '커널 소스 수정이나 오버헤드 없이 실시간 TCP 연결을 시도하는 프로세스를 eBPF로 캡처합니다.',
+        scenario: '의심스러운 외부 통신을 수행하는 백도어나 간헐적 네트워크 지연 추적',
+        tags: ['eBPF', 'bpftrace', '커널추적']
+      },
+      {
+        cat: 'sre', lvl: 'L5', lvlName: '심화 L5',
+        name: 'sysctl 커널 파라미터 튜닝',
+        cmd: 'sysctl -w net.core.somaxconn=65535 && sysctl -w net.ipv4.tcp_max_syn_backlog=65535',
+        desc: '대규모 트래픽 처리를 위해 TCP 수신 대기 큐 및 SYN 백로그 크기를 즉시 튜닝합니다.',
+        scenario: '대규모 프로모션/이벤트 시 SYN Flooding 방지 및 연결 유실 방지',
+        tags: ['sysctl', '커널튜닝', '고부하대응']
+      },
+
+      // 8. SCENARIOS
+      {
+        cat: 'scenario', lvl: 'L3', lvlName: '시나리오: 백엔드',
+        name: 'API 응답 지연 종합 진단 파이프라인',
+        cmd: 'journalctl -u backend-api --since "10 min ago" | grep -A 5 "NullPointerException" | head -n 30',
+        desc: '최근 10분간 발생한 애플리케이션 치명적 에러 스택트레이스를 즉시 추출합니다.',
+        scenario: '배포 후 알람 발생 시 신속한 롤백/핫픽스 결정 근거 확보',
+        tags: ['백엔드', '스택트레이스', '장애대응']
+      },
+      {
+        cat: 'scenario', lvl: 'L4', lvlName: '시나리오: DevOps',
+        name: 'Docker 미사용 자원 안전 정리',
+        cmd: 'docker system df && docker system prune -af --volumes --filter "until=168h"',
+        desc: '도커 컨테이너 빌드 캐시 및 7일(168시간) 이상 미사용된 볼륨/이미지를 안전하게 일괄 삭제합니다.',
+        scenario: 'CI/CD 빌드 러너 머신의 Disk Full 장애 방지 자동화',
+        tags: ['Docker', 'DevOps', 'CI/CD']
+      },
+      {
+        cat: 'scenario', lvl: 'L4', lvlName: '시나리오: SRE',
+        name: 'OOM (Out Of Memory) 킬러 추적',
+        cmd: 'dmesg -T | grep -i -E "(killed process|oom_reaper|out of memory)" | tail -n 20',
+        desc: '리눅스 커널이 메모리 부족으로 강제 종료(OOM-Kill)시킨 프로세스 명단과 시점을 타임스탬프로 확인합니다.',
+        scenario: '프로세스가 로그도 남기지 못하고 갑자기 죽었을 때 원인 규명',
+        tags: ['OOM', 'dmesg', '메모리릭']
+      }
+    ];
+
+    let currentCat = 'all';
+    let currentLvl = 'all';
+    let currentQuery = '';
+
+    const grid = document.getElementById('cardsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const itemCount = document.getElementById('itemCount');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+
+    function getLvlBadgeClass(lvl) {
+      switch(lvl) {
+        case 'L1': return 'bg-emerald-950 text-emerald-300 border border-emerald-800/60';
+        case 'L2': return 'bg-blue-950 text-blue-300 border border-blue-800/60';
+        case 'L3': return 'bg-purple-950 text-purple-300 border border-purple-800/60';
+        case 'L4': return 'bg-amber-950 text-amber-300 border border-amber-800/60';
+        case 'L5': return 'bg-rose-950 text-rose-300 border border-rose-800/60';
+        default: return 'bg-indigo-950 text-indigo-300 border border-indigo-800/60';
+      }
+    }
+
+    function render() {
+      const filtered = data.filter(item => {
+        const matchCat = currentCat === 'all' || item.cat === currentCat;
+        const matchLvl = currentLvl === 'all' || item.lvl === currentLvl;
+        const q = currentQuery.toLowerCase();
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.cmd.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.scenario.toLowerCase().includes(q) || item.tags.some(t => t.toLowerCase().includes(q));
+        return matchCat && matchLvl && matchQ;
+      });
+
+      itemCount.textContent = `총 ${filtered.length}개 항목 표시 중`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-slate-500">
+            <div class="text-4xl mb-3">🔍</div>
+            <p class="text-base font-semibold text-slate-400">일치하는 명령어가 없습니다.</p>
+            <p class="text-xs mt-1">다른 검색어나 필터를 선택해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-5 flex flex-col justify-between hover:border-slate-700 transition-all hover:shadow-lg group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold px-2 py-0.5 rounded ${getLvlBadgeClass(item.lvl)}">${item.lvlName}</span>
+              <div class="flex gap-1">
+                ${item.tags.map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">#${t}</span>`).join('')}
+              </div>
+            </div>
+            
+            <h4 class="text-base font-bold text-white group-hover:text-blue-400 transition-colors">${item.name}</h4>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">${item.desc}</p>
+            
+            <div class="mt-4 mb-2">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+                <span>실행 구문</span>
+                <button onclick="copyCmd('${item.cmd.replace(/'/g, "\\'")}')" class="hover:text-blue-400 transition-colors font-sans flex items-center gap-1">
+                  <span>📋</span> 복사
+                </button>
+              </div>
+              <div class="bg-slate-900 rounded-lg p-3 font-mono text-xs text-blue-300 border border-slate-800/80 overflow-x-auto select-all">
+                ${escapeHtml(item.cmd)}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-900 flex items-start gap-2 text-xs text-slate-400">
+            <span class="text-emerald-400 font-semibold shrink-0">💡 실무:</span>
+            <span class="leading-tight text-slate-300">${item.scenario}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    window.copyCmd = function(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('명령어가 클립보드에 복사되었습니다!');
+      });
+    };
+
+    function showToast(msg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2000);
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = 'cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-slate-800 text-slate-300 hover:bg-slate-700';
+        });
+        btn.className = 'cat-btn px-4 py-2 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white';
+        currentCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.lvl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLvl = btn.dataset.lvl;
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      currentQuery = e.target.value;
+      render();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>

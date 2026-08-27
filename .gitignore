@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+
+# 명단·개인정보는 ktci5/data (비공개) 로만
+*.csv
+*멤버*
+*members*
