@@ -12,7 +12,7 @@
 
 | 형태 | 바로가기 | 주요 특징 |
 | :--- | :--- | :--- |
-| **🌐 웹 인터랙티브 포털** | [https://krndaun.github.io/ktci5/](https://krndaun.github.io/ktci5/) | • 실시간 통합 검색 (`⌘K` / `Ctrl+K`)<br>• 분야별 / 난이도별(기초~심화 L5) 필터<br>• 원클릭 명령어 복사 & 토스트 알림<br>• 파이프라인 문법 분해기 & 레거시 치환 맵 |
+| **🌐 웹 인터랙티브 포털** | [https://krndaun.github.io/ktci5/](https://github.com/ktci5) | • 실시간 통합 검색 (`⌘K` / `Ctrl+K`)<br>• 분야별 / 난이도별(기초~심화 L5) 필터<br>• 원클릭 명령어 복사 & 토스트 알림<br>• 파이프라인 문법 분해기 & 레거시 치환 맵 |
 | **📄 문서 파일** | [스터디자료 폴더](./스터디자료/리눅스) | • 구글 닥스(Google Docs) 호환 마크다운 및 Word(`.docx`) 문서<br>• 직군별(백엔드/DevOps/SRE/보안) 실무 시나리오 수록 |
 
 ---
@@ -40,7 +40,7 @@ KT_CI5/
 
 저장소의 `main` 브랜치를 GitHub Pages로 활성화하는 방법:
 
-1. [GitHub ktci5 저장소](https://github.com/krndaun/ktci5)로 이동합니다.
+1. [GitHub ktci5 저장소](https://github.com/ktci5)로 이동합니다.
 2. **Settings** ➡️ **Pages** 메뉴를 클릭합니다.
 3. **Build and deployment** 항목의 **Source**를 `Deploy from a branch`로 선택합니다.
 4. **Branch**를 `main` / `/(root)` (또는 `/docs`)로 선택하고 **Save**를 누릅니다.
@@ -58,4 +58,4 @@ KT_CI5/
 ---
 
 ## 👥 스터디 및 프로젝트 바로가기
-- **GitHub Repository**: [https://github.com/krndaun/ktci5](https://github.com/krndaun/ktci5)
+- **GitHub Repository**: [https://github.com/ktci5]
